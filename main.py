@@ -1,7 +1,6 @@
 taches = []
 def ajouter_tache():
     titre = input("Titre de la tâche : ").strip()
-
     if titre == "":
         print("Erreur : le titre ne peut pas être vide.")
     else:
@@ -15,17 +14,17 @@ def afficher_taches():
         for i in range(len(taches)):
             print(i + 1, "-", taches[i])
 def rechercher_tache():
-    mot_cle = input("Mot-clé à rechercher : ").strip()
-    if mot_cle == "":
-        print("Erreur : le mot-clé ne peut pas être vide.")
+      mot = input("Donner le mot a rechercher : ")
+    if mot == "":
+        print("Mot obligatoire")
     else:
         trouve = False
         for i in range(len(taches)):
-            if mot_cle.lower() in taches[i].lower():
+            if mot.lower() in taches[i].lower():
                 print(i + 1, "-", taches[i])
                 trouve = True
         if trouve == False:
-            print("Aucune tâche trouvée.")
+            print("Tache introuvable")
 # Programme principal
 choix = -1
 while choix != 0:
@@ -36,7 +35,6 @@ while choix != 0:
     print("0. Quitter")
 
     choix = input("Votre choix : ")
-
     if choix == "1":
         ajouter_tache()
     elif choix == "2":
