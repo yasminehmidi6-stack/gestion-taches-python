@@ -1,50 +1,109 @@
-taches = []
-def ajouter_tache():
-    titre = input("Titre de la tâche : ").strip()
-    if titre == "":
-        print("Erreur : le titre ne peut pas être vide.")
-    else:
-        taches.append(titre)
-        print("Tâche ajoutée avec succès.")
-def afficher_taches():
-    if len(taches) == 0:
-        print("Aucune tâche pour le moment.")
-    else:
-        print("\n--- Liste des tâches ---")
-        for i in range(len(taches)):
-            print(i + 1, "-", taches[i])
-def rechercher_tache():
-    mot = input("Donner le mot a rechercher : ")
+def afficher_taches(taches):
+    if not taches:
+        print("Aucune tâche disponible.")
+        return
+    print("\n--- Liste des tâches ---")
+    for idx, tache in enumerate(taches, start=1):
+        etat = tache.get("etat", "À faire")
+        titre = tache.get("titre", "")
+        print(f"{idx}. [{etat}] {titre}")
 
-    if mot == "":
-        print("Mot obligatoire")
-    else:
-        trouve = False
 
-        for i in range(len(taches)):
-            if mot.lower() in taches[i].lower():
-                print(i + 1, "-", taches[i])
-                trouve = True
+def ajouter_tache(taches):
+    titre = input("Titre de la nouvelle tâche : ").strip()
+    if not titre:
+        print("Le titre ne peut pas être vide.")
+        return
+    taches.append({"titre": titre, "etat": "À faire"})
+    print("Tâche ajoutée.")
 
-        if trouve == False:
-            print("Tache introuvable")
-# Programme principal
-choix = -1
-while choix != 0:
-    print("\n=== GESTION DES TÂCHES ===")
-    print("1. Ajouter une tâche")
-    print("2. Afficher les tâches")
-    print("3. Rechercher une tâche")
-    print("0. Quitter")
 
-    choix = input("Votre choix : ")
-    if choix == "1":
-        ajouter_tache()
-    elif choix == "2":
-        afficher_taches()
-    elif choix == "3":
-        rechercher_tache()
-    elif choix == "0":
-        print("Au revoir !")
-    else:
-        print("Erreur : choix invalide.")
+def rechercher_tache(taches):
+    mot_cle = input("Mot-clé à rechercher : ").strip().lower()
+    if not mot_cle:
+        print("Veuillez saisir un mot-clé.")
+        return
+    resultats = [
+        (idx, t)
+        for idx, t in enumerate(taches, start=1)
+        if mot_cle in t.get("titre", "").lower()
+    ]
+    if not resultats:
+        print("Aucune tâche correspondante.")
+        return
+    print("\n--- Résultats de recherche ---")
+    for idx, tache in resultats:
+        print(f"{idx}. [{tache.get('etat', 'À faire')}] {tache.get('titre', '')}")
+
+
+def demander_numero_valide(taches):
+    if not taches:
+        print("La liste des tâches est vide.")
+        return None
+    saisie = input("Numéro de la tâche : ").strip()
+    if not saisie.isdigit():
+        print("Numéro invalide : veuillez saisir un entier positif.")
+        return None
+    num = int(saisie)
+    if num < 1 or num > len(taches):
+        print("Numéro de tâche inexistant.")
+        return None
+    return num - 1
+
+
+def modifier_tache(taches):
+    afficher_taches(taches)
+    index = demander_numero_valide(taches)
+    if index is None:
+        return
+    nouveau_titre = input("Nouveau titre : ").strip()
+    if not nouveau_titre:
+        print("Le nouveau titre ne peut pas être vide.")
+        return
+    taches[index]["titre"] = nouveau_titre
+    print("Tâche modifiée avec succès.")
+
+
+def marquer_comme_terminee(taches):
+    afficher_taches(taches)
+    index = demander_numero_valide(taches)
+    if index is None:
+        return
+    taches[index]["etat"] = "Terminée"
+    print("Tâche marquée comme Terminée.")
+
+
+def afficher_menu():
+    print("\n=== Gestionnaire de tâches V2 (Binôme 1) ===")
+    print("1. Ajouter")
+    print("2. Afficher")
+    print("3. Rechercher")
+    print("4. Modifier")
+    print("5. Marquer comme terminée")
+    print("6. Quitter")
+
+
+def main():
+    taches = []
+    while True:
+        afficher_menu()
+        choix = input("Votre choix : ").strip()
+        if choix == "1":
+            ajouter_tache(taches)
+        elif choix == "2":
+            afficher_taches(taches)
+        elif choix == "3":
+            rechercher_tache(taches)
+        elif choix == "4":
+            modifier_tache(taches)
+        elif choix == "5":
+            marquer_comme_terminee(taches)
+        elif choix == "6":
+            print("Au revoir.")
+            break
+        else:
+            print("Choix invalide. Veuillez choisir entre 1 et 6.")
+
+
+if __name__ == "__main__":
+    main()
