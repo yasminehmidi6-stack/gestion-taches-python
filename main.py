@@ -14,15 +14,18 @@ def afficher_taches():
         for i in range(len(taches)):
             print(i + 1, "-", taches[i])
 def rechercher_tache():
-      mot = input("Donner le mot a rechercher : ")
+    mot = input("Donner le mot a rechercher : ")
+
     if mot == "":
         print("Mot obligatoire")
     else:
         trouve = False
+
         for i in range(len(taches)):
             if mot.lower() in taches[i].lower():
                 print(i + 1, "-", taches[i])
                 trouve = True
+
         if trouve == False:
             print("Tache introuvable")
 # Programme principal
